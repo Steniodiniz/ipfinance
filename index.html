@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IP Engine | A Engenharia do Intangível</title>
+    <!-- Google Fonts + Tailwind + Chart.js -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { background: #f8fafc; }
+        .gradient-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .gradient-card { background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%); }
+        .shadow-smart { box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02); }
+        .border-glow { transition: all 0.2s ease; }
+        .border-glow:hover { border-color: #2563eb; box-shadow: 0 10px 25px -5px rgba(37,99,235,0.2); }
+        .stat-number { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+        .arrow-right::after { content: "→"; margin-left: 8px; font-weight: 700; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HERO SECTION - Scrollytelling Impacto -->
+    <section class="gradient-hero text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 40%, #2563eb 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 relative z-10">
+            <div class="max-w-3xl">
+                <span class="inline-block px-4 py-1.5 bg-blue-600/20 backdrop-blur-sm rounded-full text-sm font-semibold tracking-wide border border-blue-400/30 mb-6">NÚCLEO DE ESTRATÉGIA · CENEG · IIAI</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight tracking-tight">A Engenharia do <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-500">Intangível</span></h1>
+                <p class="text-xl md:text-2xl text-slate-200 mt-6 max-w-2xl leading-relaxed">Patentes, segredos comerciais e PI como motores de valuation, liquidez e vantagem competitiva.</p>
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-5 py-3 border border-white/20"><span class="font-bold text-2xl">até 90%</span><br><span class="text-sm text-slate-200">do valuation global</span></div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-5 py-3 border border-white/20"><span class="font-bold text-2xl">80,4%</span><br><span class="text-sm text-slate-200">patentes depositadas no Brasil são estrangeiras</span></div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-5 py-3 border border-white/20"><span class="font-bold text-2xl">R$ 500k</span><br><span class="text-sm text-slate-200">captação via Tecnova (caso UnB)</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-slate-50 to-transparent"></div>
+    </section>
+
+    <!-- MUDANÇA DE PARADIGMA (cards comparativos) -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Paradigma shift</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mt-2">De centro de custo a motor de liquidez</h2>
+            <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-3xl shadow-xl p-8 border-l-8 border-red-500 transition-all hover:shadow-2xl">
+                <div class="flex items-center gap-3 mb-4"><span class="text-4xl">⚠️</span><h3 class="text-2xl font-bold text-slate-800">Velho Paradigma</h3></div>
+                <ul class="space-y-3 text-slate-600">
+                    <li class="flex gap-2">❌ Custos burocráticos e jurídicos sem retorno</li>
+                    <li class="flex gap-2">❌ Foco apenas no certificado, sem estratégia de mercado</li>
+                    <li class="flex gap-2">❌ PI desconectada do modelo de negócios</li>
+                    <li class="flex gap-2">❌ Desperdício de inovação incremental</li>
+                </ul>
+            </div>
+            <div class="bg-white rounded-3xl shadow-xl p-8 border-l-8 border-green-500 transition-all hover:shadow-2xl">
+                <div class="flex items-center gap-3 mb-4"><span class="text-4xl">⚡</span><h3 class="text-2xl font-bold text-slate-800">Novo Mindset</h3></div>
+                <ul class="space-y-3 text-slate-600">
+                    <li class="flex gap-2">✅ PI como ativo mais valioso e dinâmico</li>
+                    <li class="flex gap-2">✅ Geração de receita não-dilutiva e equity</li>
+                    <li class="flex gap-2">✅ Monetização via licenciamento, royalties e colateral</li>
+                    <li class="flex gap-2">✅ Atração de venture capital com portfólio blindado</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESPECTRO DA PROTEÇÃO + MATRIZ ESTRATÉGICA (Tabela) -->
+    <section class="bg-slate-100 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 text-center mb-4">O espectro da proteção: escudo jurídico e cofre estratégico</h2>
+            <p class="text-center text-slate-500 max-w-2xl mx-auto mb-12">Patente de invenção · Modelo de Utilidade · Segredo Comercial — lógicas opostas e complementares</p>
+            <div class="overflow-x-auto rounded-2xl shadow-xl">
+                <table class="min-w-full bg-white rounded-2xl">
+                    <thead class="bg-slate-800 text-white">
+                        <tr><th class="px-6 py-4 text-left">Característica</th><th class="px-6 py-4">Patente Invenção (PI)</th><th class="px-6 py-4">Modelo Utilidade (MU)</th><th class="px-6 py-4">Segredo Comercial</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr><td class="px-6 py-4 font-semibold">Prazo de validade</td><td class="px-6 py-4 text-center">20 anos</td><td class="px-6 py-4 text-center">15 anos</td><td class="px-6 py-4 text-center text-green-700 font-bold">Ilimitado (sob sigilo)</td></tr>
+                        <tr><td class="px-6 py-4 font-semibold">Custos oficiais</td><td class="px-6 py-4 text-center">Altos</td><td class="px-6 py-4 text-center">Médios</td><td class="px-6 py-4 text-center">Zero (apenas operacional)</td></tr>
+                        <tr><td class="px-6 py-4 font-semibold">Divulgação pública</td><td class="px-6 py-4 text-center">Sim (total)</td><td class="px-6 py-4 text-center">Sim</td><td class="px-6 py-4 text-center">Ocultação absoluta</td></tr>
+                        <tr><td class="px-6 py-4 font-semibold">Melhor caso de uso</td><td class="px-6 py-4">Fármacos, hardware inovador</td><td class="px-6 py-4">Ferramentas, embalagens</td><td class="px-6 py-4">Algoritmos, IA, processos, código-fonte</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Casos reais inline -->
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+                <div class="bg-white p-6 rounded-2xl shadow-md"><div class="font-bold text-blue-700">📡 Dispositivo para drones (UnB)</div><p class="text-sm text-slate-600 mt-2">Patente de invenção garantiu captação de R$ 500 mil via Tecnova. Exclusividade para mitigar risco do investidor.</p></div>
+                <div class="bg-white p-6 rounded-2xl shadow-md"><div class="font-bold text-blue-700">🤖 Kunumi AI (UFMG)</div><p class="text-sm text-slate-600 mt-2">Algoritmos de redes neurais mantidos como segredo comercial. Aquisição estratégica pela Bradesco Holding sem divulgação da "receita".</p></div>
+                <div class="bg-white p-6 rounded-2xl shadow-md"><div class="font-bold text-blue-700">👟 Ortopé (Paquetá)</div><p class="text-sm text-slate-600 mt-2">Marca utilizada em alienação fiduciária como garantia real para obter crédito junto ao Bradesco — liquidez via PI.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRÁFICO CHART.JS: Representação de valuation de intangíveis + evolução (labels longas tratadas) -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-2xl font-bold text-slate-800">Ativos intangíveis dominam valuation</h3>
+                <p class="text-slate-500 mt-2 mb-6">Empresas líderes globais: até 90% do valor de mercado derivado de PI, marcas, segredo comercial e inovação.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-600 rounded-full"></span> <span class="font-medium">Patentes e modelos de utilidade</span> — escudo competitivo</li>
+                    <li class="flex items-center gap-2"><span class="w-3 h-3 bg-emerald-500 rounded-full"></span> <span class="font-medium">Segredo comercial & know-how</span> — barreira de execução</li>
+                    <li class="flex items-center gap-2"><span class="w-3 h-3 bg-amber-500 rounded-full"></span> <span class="font-medium">Marcas e softwares</span> — colateral financeiro</li>
+                </ul>
+                <div class="mt-6 bg-blue-50 rounded-2xl p-5 border border-blue-100"><span class="font-bold text-blue-800">💡 IP Finance:</span> <span class="text-slate-700">Utilize patentes e marcas como garantia real para acesso a crédito não-dilutivo e redução do custo de capital.</span></div>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow-xl">
+                <canvas id="valuationChart" width="400" height="400" style="max-height: 320px; width:100%"></canvas>
+                <p class="text-center text-xs text-slate-400 mt-4">Fonte: Relatório Insper / IIAI - Intangíveis em empresas de tecnologia e biotech</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 PILARES ESTRATÉGICOS (cards interativos) -->
+    <section class="bg-gradient-to-b from-white to-slate-50 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-blue-600 font-bold tracking-wide">Metodologia exclusiva</span>
+                <h2 class="text-4xl font-bold text-slate-800 mt-2">Os 4 Pilares da Propriedade Intelectual</h2>
+                <p class="text-slate-500 mt-3">Do preventivo ao econômico: transforme criatividade técnica em ativos controláveis.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-t-4 border-blue-500 transition hover:-translate-y-1"><div class="text-3xl mb-3">🛡️</div><h3 class="text-xl font-bold">Preventivo</h3><p class="text-slate-500 text-sm mt-2">Proteção do "nascituro" da inovação: NDAs, segredos comerciais e confidencialidade antes do depósito.</p></div>
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-t-4 border-red-400 transition hover:-translate-y-1"><div class="text-3xl mb-3">⚖️</div><h3 class="text-xl font-bold">Coercitivo</h3><p class="text-slate-500 text-sm mt-2">Criação de barreiras legais, monopólio temporário e impedimento à cópia direta.</p></div>
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-t-4 border-amber-500 transition hover:-translate-y-1"><div class="text-3xl mb-3">🎯</div><h3 class="text-xl font-bold">Estratégico</h3><p class="text-slate-500 text-sm mt-2">Prospecção tecnológica (Web of Science, BADEPI) + OODA Loop para liberdade de operação.</p></div>
+                <div class="bg-white rounded-2xl shadow-xl p-6 border-t-4 border-green-500 transition hover:-translate-y-1"><div class="text-3xl mb-3">💰</div><h3 class="text-xl font-bold">Econômico</h3><p class="text-slate-500 text-sm mt-2">ROI via licenciamento, royalties, colateral em crédito e valuation para M&A.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAGRAMA ESTRATÉGICO: PI FORMAL vs INFORMAL + SINERGIA (usando Flex e setas) -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold text-center text-slate-800 mb-8">O escudo e a barreira: arquitetura híbrida de proteção</h2>
+        <div class="flex flex-wrap justify-center items-stretch gap-8">
+            <div class="flex-1 min-w-[240px] bg-white rounded-3xl shadow-xl p-6 text-center border-2 border-blue-200"><div class="text-4xl mb-3">📄</div><h3 class="text-xl font-bold text-blue-800">PI Formal</h3><p class="text-slate-600 mt-2">Patentes · Desenhos · Marcas</p><p class="text-sm mt-3">Exclusividade legal com divulgação. Atrai investidores e garante monopólio temporário.</p></div>
+            <div class="flex items-center text-3xl font-bold text-slate-400">+</div>
+            <div class="flex-1 min-w-[240px] bg-white rounded-3xl shadow-xl p-6 text-center border-2 border-emerald-200"><div class="text-4xl mb-3">🔐</div><h3 class="text-xl font-bold text-emerald-800">PI Informal</h3><p class="text-slate-600 mt-2">Segredo comercial · Lead time · Dados proprietários</p><p class="text-sm mt-3">Barreira de execução, custo zero, validade ilimitada. Ideal para algoritmos, IA e processos internos.</p></div>
+        </div>
+        <div class="relative flex flex-col items-center mt-12">
+            <div class="w-full max-w-2xl bg-slate-800 text-white p-6 rounded-2xl text-center shadow-2xl">
+                <p class="font-semibold text-lg">⚡ Mecanismo de transição: sinergia para domínio perpétuo</p>
+                <div class="flex flex-wrap justify-between gap-2 mt-4 text-sm">
+                    <span class="bg-blue-600 px-4 py-2 rounded-full">1. Escudo inicial (Patente)</span>
+                    <span class="text-2xl">→</span>
+                    <span class="bg-slate-600 px-4 py-2 rounded-full">2. Tração + dados + fidelização</span>
+                    <span class="text-2xl">→</span>
+                    <span class="bg-emerald-600 px-4 py-2 rounded-full">3. Barreira de execução perpétua</span>
+                </div>
+                <p class="text-slate-300 text-xs mt-3">Ao expirar a patente, a vantagem competitiva já está consolidada via segredo comercial e efeitos de rede.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SBM-IP Canvas & OODA Loop (Diagrama com caixas HTML) -->
+    <section class="bg-slate-100 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Framework SBM-IP · OODA Loop para PMEs</h2>
+                <p class="text-slate-500 mt-2">Conecte ativos intangíveis ao modelo de receita e tome decisões ágeis de proteção.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold flex items-center gap-2">🧭 OODA Loop adaptado à PI</h3>
+                    <div class="grid grid-cols-2 gap-4 mt-5">
+                        <div class="bg-blue-50 rounded-xl p-4 text-center border border-blue-200"><span class="font-bold text-blue-700">👁️ Observar</span><p class="text-xs">Monitorar patentes de concorrentes + bases tecnológicas</p></div>
+                        <div class="bg-amber-50 rounded-xl p-4 text-center border border-amber-200"><span class="font-bold text-amber-700">🧭 Orientar</span><p class="text-xs">Avaliar impacto no SBM-IP Canvas</p></div>
+                        <div class="bg-purple-50 rounded-xl p-4 text-center border border-purple-200"><span class="font-bold text-purple-700">🎯 Decidir</span><p class="text-xs">Proteção formal (patente) ou informal (segredo)</p></div>
+                        <div class="bg-emerald-50 rounded-xl p-4 text-center border border-emerald-200"><span class="font-bold text-emerald-700">⚡ Agir</span><p class="text-xs">Depósito rápido / sigilo / NDAs</p></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-6 shadow-lg">
+                    <h3 class="text-xl font-bold flex items-center gap-2">📊 SBM-IP Canvas (Blocos principais)</h3>
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <div class="bg-slate-50 p-3 rounded-xl text-sm"><span class="font-semibold">Recursos principais</span><br>Patentes, segredos, marcas</div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-sm"><span class="font-semibold">Proposta de valor</span><br>Exclusividade tecnológica</div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-sm"><span class="font-semibold">Fluxos de receita</span><br>Royalties, licenciamento, colateral</div>
+                        <div class="bg-slate-50 p-3 rounded-xl text-sm"><span class="font-semibold">Barreiras de entrada</span><br>Escudo jurídico + segredo operacional</div>
+                    </div>
+                    <div class="mt-4 text-sm text-slate-500 bg-gray-50 p-3 rounded-xl">Checklist do empreendedor: mapear inovações incrementais, isolar segredos comerciais, integrar PI ao Canvas e avaliar portfólio como colateral.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRÁFICO DE BARRAS: MONETIZAÇÃO E TAXAS DE SUCESSO (labels longas com quebra automática usando array) -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <h3 class="text-2xl font-bold text-center text-slate-800 mb-2">Impacto financeiro da PI estruturada</h3>
+        <p class="text-center text-slate-500 mb-10">Empresas que utilizam gestão ativa de intangíveis ampliam valuation e acesso a crédito</p>
+        <div class="bg-white p-6 rounded-3xl shadow-xl max-w-3xl mx-auto">
+            <canvas id="impactChart" width="500" height="300" style="max-height: 320px; width:100%"></canvas>
+            <p class="text-center text-xs text-slate-400 mt-4">* ROI estimado e captação não-dilutiva via colateral de PI (dados IIAI / Tecnova)</p>
+        </div>
+    </section>
+
+    <!-- IP FINANCE COMO COLATERAL E CARTÃO RESUMO -->
+    <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 rounded-t-3xl">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-blue-300 font-semibold uppercase tracking-wider">IP Finance</span>
+                    <h2 class="text-4xl font-bold mt-2 mb-4">PI como garantia real e moeda de troca</h2>
+                    <p class="text-slate-200 mb-6">Escapando da diluição excessiva de equity: alienação fiduciária de marcas, patentes e softwares para acesso a crédito com taxas reduzidas.</p>
+                    <ul class="space-y-3">
+                        <li class="flex gap-2">✅ <span><strong>Paquetá / Ortopé</strong> — utilizou a marca como garantia no Bradesco.</span></li>
+                        <li class="flex gap-2">✅ <span><strong>Venture Capital</strong> — portfólio de PI reduz risco e aumenta valuation em rodadas.</span></li>
+                        <li class="flex gap-2">✅ <span><strong>Licenciamento não-dilutivo</strong> — royalties sem perder controle acionário.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
+                    <div class="text-4xl mb-3">🏦</div>
+                    <h3 class="text-2xl font-bold">Financiamento com colateral IP</h3>
+                    <p class="text-sm text-slate-200 mt-2">Redução do custo de capital médio em até 40% comparado a linhas tradicionais. Ativos intangíveis devidamente valorados viram lastro para BNDES, Finep e bancos comerciais.</p>
+                    <div class="mt-5 text-blue-200 text-sm">"O valuation de empresas com portfólio registrado é até 3x maior em M&A" – Relatório Insper 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION E CHECKLIST FINAL -->
+    <section class="max-w-5xl mx-auto px-6 py-20">
+        <div class="bg-white shadow-2xl rounded-3xl p-8 md:p-12 border border-slate-100">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold text-slate-800">🚀 Próximos passos: Framework de ação imediata</h2>
+                <div class="grid sm:grid-cols-2 gap-5 mt-8 text-left">
+                    <div class="flex gap-3 items-start"><span class="text-green-600 text-xl">✓</span><span>Mapear inovações incrementais não protegidas da operação</span></div>
+                    <div class="flex gap-3 items-start"><span class="text-green-600 text-xl">✓</span><span>Isolar os "Segredos Comerciais" do acesso geral da equipe</span></div>
+                    <div class="flex gap-3 items-start"><span class="text-green-600 text-xl">✓</span><span>Integrar ativos de PI no Business Model Canvas</span></div>
+                    <div class="flex gap-3 items-start"><span class="text-green-600 text-xl">✓</span><span>Avaliar portfólio atual para uso como colateral em rodadas de crédito</span></div>
+                    <div class="flex gap-3 items-start"><span class="text-green-600 text-xl">✓</span><span>Realizar prospecção tecnológica (Freedom to Operate) antes de P&D</span></div>
+                    <div class="flex gap-3 items-start"><span class="text-green-600 text-xl">✓</span><span>Utilizar OODA Loop para decisões ágeis entre patente ou segredo</span></div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-slate-200 text-center">
+                    <p class="text-slate-500">Núcleo de Estratégia CENEG · IIAI · Transforme complexidade técnica em ROI e liderança de mercado.</p>
+                    <button class="mt-5 bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all">Acessar diagnóstico estratégico →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-slate-400 text-sm py-8 border-t">© 2024 · Engenharia do Intangível · Baseado nos arquivos: Patentes e Segredos Comerciais como Motores de Valuation, Manual de Modalidades, PI como Motor Econômico.</footer>
+
+    <script>
+        // GRÁFICO 1 - Pizza / Doughnut: representação da composição do valuation em empresas intensivas em PI
+        const ctx1 = document.getElementById('valuationChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: ['Patentes e modelos de utilidade', 'Segredos comerciais / know-how', 'Marcas e softwares', 'Outros ativos tangíveis'],
+                datasets: [{
+                    data: [42, 28, 20, 10],
+                    backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#94a3b8'],
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            title: (tooltipItems) => {
+                                let label = tooltipItems[0].label;
+                                if (label.length > 18) return label.split(' ').slice(0,3).join(' ') + (label.length>20 ? '…' : '');
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // GRÁFICO 2 - Barras: Comparativo de Acesso a Crédito / Valuation com e sem gestão ativa de PI (labels longas tratadas via array)
+        const ctx2 = document.getElementById('impactChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: [
+                    ['Empresas com', 'portfólio de PI ativo'],
+                    ['Empresas sem', 'gestão estratégica de PI']
+                ],
+                datasets: [
+                    { label: 'Valuation médio (MM R$)', data: [48.5, 12.2], backgroundColor: '#2563eb', borderRadius: 8 },
+                    { label: 'Acesso a crédito não-dilutivo (%)', data: [76, 19], backgroundColor: '#10b981', borderRadius: 8 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: (tooltipItems) => {
+                                const rawLabel = tooltipItems[0].label;
+                                if (Array.isArray(rawLabel)) return rawLabel.join(' ');
+                                return rawLabel;
+                            }
+                        }
+                    },
+                    legend: { position: 'top' }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Indicadores financeiros' } } }
+            }
+        });
+    </script>
+</body>
+</html>
