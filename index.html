@@ -1,431 +1,649 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PI Engine: Equity & Liquidity para Startups | SBM-IP Canvas</title>
-    <!-- Google Fonts + Tailwind CSS + Chart.js CDN -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do Achismo à Dor Real - Oficina Interativa</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <!-- Custom Tailwind override for smooth behaviour -->
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <!-- Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
         * {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        }
-        html {
-            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
         body {
-            background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+            background: #f8fafc;
+            color: #0f172a;
         }
-        .glass-card {
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(2px);
+        .card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .gradient-border {
-            position: relative;
-            background: white;
-            border-radius: 1.5rem;
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 30px -8px rgba(0, 0, 0, 0.08);
         }
-        .gradient-border::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 1.5rem;
-            padding: 2px;
-            background: linear-gradient(135deg, #2563eb, #10b981);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-        .stat-value {
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .tooltip-custom .chartjs-tooltip {
-            background: #0f172a;
-            color: white;
-            border-radius: 12px;
-            padding: 8px 12px;
-            font-weight: 500;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
-        }
-        /* Custom scroll */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #e2e8f0;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
+        .step-badge {
             background: #2563eb;
-            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.9rem;
+            border-radius: 9999px;
+            letter-spacing: 0.05em;
+            display: inline-block;
+        }
+        .step-badge-outline {
+            background: #2563eb10;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.9rem;
+            border-radius: 9999px;
+            border: 1px solid #2563eb30;
+            display: inline-block;
+        }
+        .section-title {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        .section-sub {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #0f172a;
+        }
+        .stat-number {
+            font-weight: 800;
+            font-size: 2.8rem;
+            line-height: 1;
+            color: #2563eb;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #475569;
+        }
+        .quote-mark {
+            font-size: 3.5rem;
+            line-height: 0.8;
+            color: #2563eb15;
+            font-weight: 800;
+        }
+        .flow-arrow {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            margin: 0 0.3rem;
+            font-weight: 300;
+        }
+        .presentation-box {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1rem 1.25rem;
+            border-left: 5px solid #2563eb;
+        }
+        .presentation-box-warning {
+            background: #fef2f2;
+            border-radius: 1.5rem;
+            padding: 1rem 1.25rem;
+            border-left: 5px solid #ef4444;
+        }
+        .presentation-box-success {
+            background: #f0fdf4;
+            border-radius: 1.5rem;
+            padding: 1rem 1.25rem;
+            border-left: 5px solid #10b981;
+        }
+        .chart-container {
+            position: relative;
+            height: 210px;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 260px;
+            }
+        }
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        .timeline-line {
+            width: 2px;
+            background: #e2e8f0;
+            flex-shrink: 0;
+        }
+        .group-tag {
+            background: #f1f5f9;
+            padding: 0.2rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #475569;
+        }
+        .activity-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Estilo para os cards de apresentação rápida */
+        .rapid-fire {
+            background: linear-gradient(135deg, #2563eb08 0%, #2563eb02 100%);
+            border: 1px solid #2563eb20;
+        }
+        .timer-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
         }
     </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- Hero + Navigation Bar Minimal -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200/60 shadow-sm">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-emerald-500 rounded-xl flex items-center justify-center shadow-md">
-                    <span class="text-white font-bold text-lg">⚡</span>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+        <!-- ====== HEADER ====== -->
+        <header class="text-center space-y-3 reveal visible">
+            <span class="step-badge">OFICINA 40 MIN</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+                Do <span class="text-[#2563eb]">Achismo</span> à <span class="text-[#2563eb]">Dor Real</span>
+            </h1>
+            <p class="text-lg text-[#475569] max-w-2xl mx-auto font-medium">
+                Metodologia de Validação de Problemas com Dinâmica em Grupos
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+                <span class="group-tag">👥 4-5 por grupo</span>
+                <span class="group-tag">🎯 6 etapas</span>
+                <span class="group-tag">⏱️ 1 min por apresentação</span>
+            </div>
+        </header>
+
+        <!-- ====== TEMAS PARA GRUPOS ====== -->
+        <section class="card p-6 reveal">
+            <h2 class="section-sub flex items-center gap-2 text-sm uppercase tracking-wider text-[#64748b]">Escolha seu tema</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3">
+                <div class="bg-[#f1f5f9] p-3 rounded-2xl text-center hover:bg-[#2563eb] hover:text-white transition-colors cursor-default">
+                    <span class="text-2xl block">🍔</span>
+                    <span class="text-xs font-semibold">Alimentação</span>
                 </div>
-                <h1 class="font-bold text-xl tracking-tight text-slate-800">PI<span class="text-blue-600">Equity</span></h1>
-                <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-1 rounded-full ml-2">SBM-IP CANVAS</span>
+                <div class="bg-[#f1f5f9] p-3 rounded-2xl text-center hover:bg-[#2563eb] hover:text-white transition-colors cursor-default">
+                    <span class="text-2xl block">🚌</span>
+                    <span class="text-xs font-semibold">Mobilidade</span>
+                </div>
+                <div class="bg-[#f1f5f9] p-3 rounded-2xl text-center hover:bg-[#2563eb] hover:text-white transition-colors cursor-default">
+                    <span class="text-2xl block">📚</span>
+                    <span class="text-xs font-semibold">Estudo</span>
+                </div>
+                <div class="bg-[#f1f5f9] p-3 rounded-2xl text-center hover:bg-[#2563eb] hover:text-white transition-colors cursor-default">
+                    <span class="text-2xl block">💰</span>
+                    <span class="text-xs font-semibold">Finanças</span>
+                </div>
+                <div class="bg-[#f1f5f9] p-3 rounded-2xl text-center hover:bg-[#2563eb] hover:text-white transition-colors cursor-default">
+                    <span class="text-2xl block">🎮</span>
+                    <span class="text-xs font-semibold">Lazer</span>
+                </div>
             </div>
-            <div class="flex gap-4 text-sm font-medium">
-                <a href="#paradigma" class="hidden md:block text-slate-600 hover:text-blue-600 transition">Paradigma</a>
-                <a href="#cenario" class="hidden md:block text-slate-600 hover:text-blue-600 transition">Cenário BR</a>
-                <a href="#canvas" class="hidden md:block text-slate-600 hover:text-blue-600 transition">SBM-IP Canvas</a>
-                <a href="#graficos" class="hidden md:block text-slate-600 hover:text-blue-600 transition">Dados</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12 space-y-20">
-        
-        <!-- Título principal e intro -->
-        <section class="text-center space-y-6">
-            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full text-sm font-semibold border border-blue-200">
-                <span>🧠</span> PI como Motor de Equity e Liquidez
-            </div>
-            <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl mx-auto leading-tight">
-                Transforme <span class="text-blue-600">intangíveis</span> em ativos <span class="text-emerald-600">líquidos</span>
-            </h2>
-            <p class="text-lg text-slate-600 max-w-2xl mx-auto">O SBM-IP Canvas integra Propriedade Intelectual ao DNA da startup — do valuation ao licenciamento.</p>
+            <p class="text-xs text-[#64748b] mt-3 text-center">⏱️ <span class="font-semibold">2 min</span> para formar grupos e escolher o tema</p>
         </section>
 
-        <!-- Slide 1: Paradigma -->
-        <section id="paradigma" class="scroll-mt-24">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-4">
-                    <span class="text-blue-600 font-semibold tracking-wide text-sm">NOVO PARADIGMA</span>
-                    <h3 class="text-3xl font-bold text-slate-800">De custo legal a <span class="underline decoration-blue-400">ativo estratégico</span></h3>
-                    <p class="text-slate-600 leading-relaxed">Para empresas nascentes, a PI deixa de ser "gasto com advogados" e passa a compor valor essencial. Empresas de base tecnológica possuem até <span class="font-black text-slate-900">90%</span> do valor de mercado baseado em intangíveis.</p>
-                    <div class="flex gap-4 pt-2">
-                        <div class="bg-slate-100 rounded-2xl p-4 w-full">
-                            <div class="text-2xl font-black text-blue-600">+87%</div>
-                            <div class="text-xs text-slate-500">Empresas com portfólio de PI robusto têm valuation superior*</div>
+        <!-- ====== ETAPA 1 ====== -->
+        <section class="reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="step-badge">ETAPA 1</span>
+                <span class="text-sm font-bold text-[#2563eb]">5 min</span>
+                <span class="text-sm text-[#64748b]">O Problema do Achismo</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Apresentação -->
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">📊 O Maior Erro de Startups</h3>
+                    <div class="flex items-baseline gap-2 mt-3">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">das startups falham</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="stat-number text-2xl">42%</span>
+                        <span class="stat-label">criam algo que ninguém queria*</span>
+                    </div>
+                    <p class="text-xs text-[#94a3b8] mt-1">*Fonte: CB Insights (2023)</p>
+
+                    <div class="mt-4 bg-[#f1f5f9] p-4 rounded-2xl">
+                        <span class="quote-mark block -mb-4">“</span>
+                        <p class="text-sm font-medium italic text-[#0f172a]">“If I had asked people what they wanted, they would have said faster horses”</p>
+                        <p class="text-xs font-semibold text-[#2563eb] mt-1">— Henry Ford</p>
+                    </div>
+                </div>
+
+                <!-- Atividade -->
+                <div class="card p-6 activity-box">
+                    <h3 class="section-sub text-base flex items-center gap-2">✍️ Atividade em Grupo</h3>
+                    <p class="text-sm text-[#475569] mt-2"><span class="font-bold">Tarefa:</span> Listem 3 <span class="text-red-500">"achismos"</span> sobre o tema escolhido.</p>
+                    <div class="mt-3 space-y-2">
+                        <div class="bg-white p-3 rounded-xl border border-[#e2e8f0] text-sm">
+                            <span class="font-medium">Exemplo (Alimentação):</span>
+                            <ul class="list-disc list-inside text-[#475569] mt-1 text-xs">
+                                <li>"Acho que todo mundo quer comer saudável"</li>
+                                <li>"Acho que os jovens amam delivery"</li>
+                            </ul>
                         </div>
-                        <div class="bg-slate-100 rounded-2xl p-4 w-full">
-                            <div class="text-2xl font-black text-emerald-600">⛓️‍💥</div>
-                            <div class="text-xs text-slate-500">Proteção de margem + exclusividade de mercado</div>
+                    </div>
+                    <div class="mt-3 bg-[#2563eb] text-white text-xs font-bold px-3 py-1.5 rounded-full inline-block">⏱️ 3 min</div>
+                </div>
+            </div>
+
+            <!-- Apresentação Rápida -->
+            <div class="rapid-fire rounded-2xl p-4 mt-4 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎤</span>
+                    <span class="font-bold text-sm">Apresentação Rápida</span>
+                    <span class="bg-[#2563eb] text-white text-[0.6rem] font-bold px-2 py-0.5 rounded-full">1 min</span>
+                </div>
+                <p class="text-sm text-[#475569]">Cada grupo: nome + 1 achismo</p>
+            </div>
+        </section>
+
+        <!-- ====== ETAPA 2 ====== -->
+        <section class="reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="step-badge">ETAPA 2</span>
+                <span class="text-sm font-bold text-[#2563eb]">7 min</span>
+                <span class="text-sm text-[#64748b]">Persona e Hipótese de Dor</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">👤 Persona - O Alvo da Dor</h3>
+                    <div class="mt-3 bg-[#f8fafc] p-4 rounded-2xl border border-[#e2e8f0]">
+                        <p><span class="font-bold">Nome:</span> João Pedro</p>
+                        <p><span class="font-bold">Idade:</span> 22 anos</p>
+                        <p><span class="font-bold">Rotina:</span> Estagiário + estudante, chega 23h30</p>
+                        <div class="mt-2 bg-[#2563eb10] p-3 rounded-xl">
+                            <p class="font-semibold text-sm">Frustração:</p>
+                            <p class="text-sm italic text-[#475569]">“Chego morto de fome, sem energia pra cozinhar e sem grana pra delivery”</p>
                         </div>
                     </div>
                 </div>
-                <div class="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 gradient-border">
-                    <div class="font-semibold text-sm text-slate-500 mb-3">ATIVOS INTANGÍVEIS NO VALUATION</div>
-                    <canvas id="valuationChart" width="400" height="300" class="w-full h-auto max-h-64"></canvas>
-                    <p class="text-xs text-center text-slate-400 mt-3">Fonte: Ocean Tomo / Intangible Asset Market Value</p>
+
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">🧪 Hipótese de Dor</h3>
+                    <div class="presentation-box-warning mb-3">
+                        <p class="text-xs font-bold text-red-600">❌ ACHISMO</p>
+                        <p class="text-sm text-[#475569]">"Jovens universitários querem comer comida saudável"</p>
+                    </div>
+                    <div class="presentation-box-success">
+                        <p class="text-xs font-bold text-green-600">✅ HIPÓTESE</p>
+                        <p class="text-sm text-[#0f172a] font-medium">"Jovens universitários que trabalham e estudam sofrem para encontrar opções de janta rápidas, baratas e que não sejam miojo"</p>
+                    </div>
+                    <p class="text-xs text-[#64748b] mt-3"><span class="font-bold">Fórmula:</span> “Pessoas como [Nome] sofrem porque...”</p>
                 </div>
+            </div>
+
+            <div class="activity-box mt-4 p-4">
+                <h3 class="section-sub text-base flex items-center gap-2">✍️ Atividade em Grupo</h3>
+                <p class="text-sm text-[#475569]"><span class="font-bold">Tarefa:</span> Criem uma persona e a Hipótese de Dor.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 text-sm">
+                    <div class="bg-white p-3 rounded-xl border border-[#e2e8f0]">
+                        <span class="font-bold">1.</span> Nome e Idade
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-[#e2e8f0]">
+                        <span class="font-bold">2.</span> Rotina típica
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-[#e2e8f0] sm:col-span-2">
+                        <span class="font-bold">3.</span> Frustração + Hipótese
+                    </div>
+                </div>
+                <div class="mt-3 bg-[#2563eb] text-white text-xs font-bold px-3 py-1.5 rounded-full inline-block">⏱️ 4 min</div>
+            </div>
+
+            <div class="rapid-fire rounded-2xl p-4 mt-4 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎤</span>
+                    <span class="font-bold text-sm">Apresentação Rápida</span>
+                    <span class="bg-[#2563eb] text-white text-[0.6rem] font-bold px-2 py-0.5 rounded-full">1 min</span>
+                </div>
+                <p class="text-sm text-[#475569]">Persona + Hipótese de Dor</p>
             </div>
         </section>
 
-        <!-- Slide 2: Cenário brasileiro + gráficos -->
-        <section id="cenario" class="scroll-mt-24 bg-white/70 rounded-3xl shadow-2xl p-6 md:p-8 backdrop-blur-sm border border-white/40">
-            <div class="grid md:grid-cols-2 gap-10">
-                <div>
-                    <span class="text-red-500 font-semibold tracking-wide text-sm">OPORTUNIDADE BRASIL</span>
-                    <h3 class="text-2xl md:text-3xl font-bold mt-2 mb-4">Dados que revelam o oceano azul da PI</h3>
-                    <ul class="space-y-4">
-                        <li class="flex gap-3 items-start"><span class="bg-red-100 text-red-600 p-1 rounded-full text-sm">⚠️</span><span><span class="font-bold">80,4%</span> das patentes de invenção no Brasil depositadas por estrangeiros (2023)</span></li>
-                        <li class="flex gap-3 items-start"><span class="bg-amber-100 text-amber-600 p-1 rounded-full text-sm">📊</span><span>PMEs respondem por apenas <span class="font-bold">12,1%</span> dos depósitos de patentes residentes, mas <span class="font-bold">51,2%</span> dos pedidos de marca.</span></li>
-                        <li class="flex gap-3 items-start"><span class="bg-emerald-100 text-emerald-600 p-1 rounded-full text-sm">🚀</span><span><span class="font-bold">Carência total de gestão estratégica</span> — startups que adotarem PI cedo conquistam vantagem competitiva.</span></li>
+        <!-- ====== ETAPA 3 ====== -->
+        <section class="reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="step-badge">ETAPA 3</span>
+                <span class="text-sm font-bold text-[#2563eb]">7 min</span>
+                <span class="text-sm text-[#64748b]">JTBD e Proposição de Valor</span>
+            </div>
+
+            <div class="card p-6">
+                <h2 class="section-sub flex items-center gap-2">🧩 Jobs to Be Done (JTBD)</h2>
+                <p class="text-sm text-[#475569] mt-1 italic">“As pessoas não compram produtos. Elas 'contratam' produtos para fazer um 'trabalho'.” — Clayton Christensen</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                    <div class="bg-[#f8fafc] p-3 rounded-2xl border border-[#e2e8f0]">
+                        <p class="font-bold text-sm">Dropbox</p>
+                        <p class="text-xs text-[#64748b]">Vende: sincronização</p>
+                        <p class="text-sm font-medium text-[#2563eb]">Job: “Ter meus arquivos em qualquer lugar”</p>
+                    </div>
+                    <div class="bg-[#f8fafc] p-3 rounded-2xl border border-[#e2e8f0]">
+                        <p class="font-bold text-sm">Slack</p>
+                        <p class="text-xs text-[#64748b]">Vende: canais</p>
+                        <p class="text-sm font-medium text-[#2563eb]">Job: “Tornar o trabalho menos ocupado”</p>
+                    </div>
+                    <div class="bg-[#f8fafc] p-3 rounded-2xl border border-[#e2e8f0]">
+                        <p class="font-bold text-sm">Uber</p>
+                        <p class="text-xs text-[#64748b]">Vende: carro com motorista</p>
+                        <p class="text-sm font-medium text-[#2563eb]">Job: “Chegar rápido sem me preocupar com estacionamento”</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-[#f1f5f9] p-4 rounded-2xl">
+                    <p class="font-bold text-sm text-[#0f172a]">📌 Proposição de Valor com JTBD</p>
+                    <p class="text-sm text-[#475569] mt-1">“Para <span class="font-semibold">João Pedro</span>, que <span class="font-semibold">precisa comer algo rápido e barato ao chegar em casa</span>, as <span class="font-semibold">sopas congeladas por assinatura</span> ajudam a cumprir esse trabalho porque <span class="font-semibold">é só esquentar</span>, ao contrário de miojo todo dia ou gastar R$40 no iFood.”</p>
+                    <p class="text-xs text-[#64748b] mt-2">💡 O JOB é o “o quê” – a solução é o “como”</p>
+                </div>
+            </div>
+
+            <div class="activity-box mt-4 p-4">
+                <h3 class="section-sub text-base flex items-center gap-2">✍️ Atividade em Grupo</h3>
+                <p class="text-sm text-[#475569]"><span class="font-bold">Tarefa:</span></p>
+                <ul class="list-disc list-inside text-sm text-[#475569] mt-1 space-y-1">
+                    <li>Identifiquem o <span class="font-bold">JOB</span> da persona</li>
+                    <li>Criem a <span class="font-bold">Proposição de Valor</span></li>
+                    <li>Listem <span class="font-bold">2 alternativas atuais</span></li>
+                </ul>
+                <div class="mt-3 bg-[#2563eb] text-white text-xs font-bold px-3 py-1.5 rounded-full inline-block">⏱️ 4 min</div>
+            </div>
+
+            <div class="rapid-fire rounded-2xl p-4 mt-4 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎤</span>
+                    <span class="font-bold text-sm">Apresentação Rápida</span>
+                    <span class="bg-[#2563eb] text-white text-[0.6rem] font-bold px-2 py-0.5 rounded-full">1 min</span>
+                </div>
+                <p class="text-sm text-[#475569]">JOB + Proposição de Valor</p>
+            </div>
+        </section>
+
+        <!-- ====== ETAPA 4 ====== -->
+        <section class="reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="step-badge">ETAPA 4</span>
+                <span class="text-sm font-bold text-[#2563eb]">8 min</span>
+                <span class="text-sm text-[#64748b]">Mom Test - Roteiro de Entrevista</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">🎤 The Mom Test</h3>
+                    <div class="presentation-box-warning mb-3">
+                        <p class="text-xs font-bold text-red-600">❌ Perguntas que geram mentiras</p>
+                        <ul class="list-disc list-inside text-sm text-[#475569]">
+                            <li>“Você compraria isso?”</li>
+                            <li>“O que você acha dessa ideia?”</li>
+                        </ul>
+                    </div>
+                    <div class="presentation-box-success">
+                        <p class="text-xs font-bold text-green-600">✅ Perguntas que geram fatos</p>
+                        <ul class="list-disc list-inside text-sm text-[#475569]">
+                            <li>“Me conte a última vez que isso aconteceu”</li>
+                            <li>“O que você fez para resolver?”</li>
+                        </ul>
+                    </div>
+                    <div class="mt-3 bg-[#f1f5f9] p-3 rounded-xl">
+                        <p class="text-xs font-bold">3 Mandamentos:</p>
+                        <ol class="list-decimal list-inside text-xs text-[#475569]">
+                            <li>Fale sobre a VIDA, NÃO sobre a ideia</li>
+                            <li>Pergunte sobre o PASSADO, NÃO o futuro</li>
+                            <li>Ouça MAIS do que fale</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">📋 Roteiro de 5 Perguntas</h3>
+                    <div class="space-y-2 mt-2">
+                        <div class="bg-[#f8fafc] p-2 rounded-xl text-sm flex items-start gap-2">
+                            <span class="bg-[#2563eb] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">1</span>
+                            <div><span class="font-bold">Quebra-gelo:</span> "Qual sua rotina quando chega em casa?"</div>
+                        </div>
+                        <div class="bg-[#f8fafc] p-2 rounded-xl text-sm flex items-start gap-2">
+                            <span class="bg-[#2563eb] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">2</span>
+                            <div><span class="font-bold">Fato:</span> "Quando foi a última vez que teve dificuldade com [Tema]?"</div>
+                        </div>
+                        <div class="bg-[#f8fafc] p-2 rounded-xl text-sm flex items-start gap-2">
+                            <span class="bg-[#2563eb] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">3</span>
+                            <div><span class="font-bold">Alternativas:</span> "O que você fez para resolver?"</div>
+                        </div>
+                        <div class="bg-[#f8fafc] p-2 rounded-xl text-sm flex items-start gap-2">
+                            <span class="bg-[#2563eb] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">4</span>
+                            <div><span class="font-bold">Emoção:</span> "O que você sentiu? (raiva? frustração?)"</div>
+                        </div>
+                        <div class="bg-[#f8fafc] p-2 rounded-xl text-sm flex items-start gap-2">
+                            <span class="bg-[#2563eb] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">5</span>
+                            <div><span class="font-bold">Desejo:</span> "Se pudesse mudar uma coisa, o que seria?"</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-red-500 font-bold mt-2">⚠️ NUNCA pergunte: "Você compraria isso?"</p>
+                </div>
+            </div>
+
+            <div class="activity-box mt-4 p-4">
+                <h3 class="section-sub text-base flex items-center gap-2">✍️ Atividade em Grupo</h3>
+                <p class="text-sm text-[#475569]"><span class="font-bold">Tarefa:</span></p>
+                <ul class="list-disc list-inside text-sm text-[#475569] space-y-1">
+                    <li>Adaptem o roteiro para o tema de vocês</li>
+                    <li>Dividam em duplas (entrevistador + persona)</li>
+                    <li>Simulem a entrevista (2-3 min por dupla)</li>
+                </ul>
+                <div class="mt-3 bg-[#2563eb] text-white text-xs font-bold px-3 py-1.5 rounded-full inline-block">⏱️ 5 min</div>
+            </div>
+
+            <div class="rapid-fire rounded-2xl p-4 mt-4 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎤</span>
+                    <span class="font-bold text-sm">Apresentação Rápida</span>
+                    <span class="bg-[#2563eb] text-white text-[0.6rem] font-bold px-2 py-0.5 rounded-full">1 min</span>
+                </div>
+                <p class="text-sm text-[#475569]">1 aprendizado surpreendente da simulação</p>
+            </div>
+        </section>
+
+        <!-- ====== ETAPA 5 ====== -->
+        <section class="reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="step-badge">ETAPA 5</span>
+                <span class="text-sm font-bold text-[#2563eb]">6 min</span>
+                <span class="text-sm text-[#64748b]">Validação e Pivô</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">🔍 O que é Validação</h3>
+                    <div class="presentation-box-warning mb-2">
+                        <p class="text-xs font-bold text-red-600">❌ NÃO é validação</p>
+                        <ul class="list-disc list-inside text-sm text-[#475569]">
+                            <li>“Que ideia legal!”</li>
+                            <li>“Me avisa quando lançar”</li>
+                        </ul>
+                    </div>
+                    <div class="presentation-box-success">
+                        <p class="text-xs font-bold text-green-600">✅ É validação</p>
+                        <ul class="list-disc list-inside text-sm text-[#475569]">
+                            <li>“Posso comprar o protótipo?”</li>
+                            <li>“Já tentei resolver isso de X forma”</li>
+                        </ul>
+                    </div>
+                    <p class="text-xs text-[#64748b] mt-3">“Fluff” são elogios – evidências são fatos</p>
+                </div>
+
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">🔄 Pivô - Aprendizado</h3>
+                    <div class="bg-[#f1f5f9] p-4 rounded-2xl text-center">
+                        <p class="text-sm font-bold text-[#2563eb]">3x mais chance de sucesso</p>
+                        <p class="text-xs text-[#64748b]">Startups que pivotam cedo*</p>
+                        <p class="text-[0.6rem] text-[#94a3b8] mt-1">*Fonte: Startup Genome Report</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-1 mt-3 text-xs font-medium">
+                        <span class="bg-[#f1f5f9] px-3 py-1.5 rounded-full">🔍 Dor não era essa</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="bg-[#f1f5f9] px-3 py-1.5 rounded-full">🧪 Solução não resolve</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="bg-[#2563eb] text-white px-3 py-1.5 rounded-full">🚀 PIVÔ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-box mt-4 p-4">
+                <h3 class="section-sub text-base flex items-center gap-2">✍️ Atividade em Grupo</h3>
+                <p class="text-sm text-[#475569]"><span class="font-bold">Perguntas:</span></p>
+                <ol class="list-decimal list-inside text-sm text-[#475569] space-y-1">
+                    <li>A hipótese de dor se manteve?</li>
+                    <li>O JOB identificado faz sentido?</li>
+                    <li>Se pivotassem, o que mudariam?</li>
+                </ol>
+                <div class="mt-3 bg-[#2563eb] text-white text-xs font-bold px-3 py-1.5 rounded-full inline-block">⏱️ 3 min</div>
+            </div>
+
+            <div class="rapid-fire rounded-2xl p-4 mt-4 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎤</span>
+                    <span class="font-bold text-sm">Apresentação Rápida</span>
+                    <span class="bg-[#2563eb] text-white text-[0.6rem] font-bold px-2 py-0.5 rounded-full">1 min</span>
+                </div>
+                <p class="text-sm text-[#475569]">Hipótese validada + 1 pivô possível</p>
+            </div>
+        </section>
+
+        <!-- ====== ETAPA 6 ====== -->
+        <section class="reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="step-badge">ETAPA 6</span>
+                <span class="text-sm font-bold text-[#2563eb]">5 min</span>
+                <span class="text-sm text-[#64748b]">Earlyvangelist e Desafio Final</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="section-sub text-base flex items-center gap-2">⭐ Earlyvangelist</h3>
+                    <ul class="list-disc list-inside text-sm text-[#475569] space-y-1.5 mt-2">
+                        <li>Já <span class="font-bold">TEM</span> o problema</li>
+                        <li><span class="font-bold">SABE</span> que tem o problema</li>
+                        <li>Já <span class="font-bold">tentou resolver</span> de forma caseira</li>
+                        <li>Tem <span class="font-bold">ORÇAMENTO</span> para resolver</li>
+                        <li>Quer resolver <span class="font-bold">AGORA</span></li>
                     </ul>
+                    <p class="text-xs text-[#64748b] mt-3">Fonte: Geoffrey Moore, “Crossing the Chasm”</p>
                 </div>
-                <div class="space-y-5">
-                    <div class="bg-slate-50 rounded-2xl p-4">
-                        <p class="text-sm font-semibold text-slate-700">Depósitos de patentes: Residentes vs. Estrangeiros</p>
-                        <canvas id="patentsChart" width="400" height="200" style="max-height: 200px; width:100%"></canvas>
+
+                <div class="card p-6 bg-[#0f172a] text-white">
+                    <h3 class="section-sub text-base flex items-center gap-2 text-white">🚀 Desafio Final</h3>
+                    <div class="mt-3 bg-[#1e293b] p-4 rounded-2xl">
+                        <p class="text-sm font-bold">Entreviste <span class="text-[#2563eb]">3 pessoas</span> até amanhã</p>
+                        <ul class="list-disc list-inside text-sm text-[#cbd5e1] space-y-1 mt-2">
+                            <li>❌ NÃO fale da sua ideia</li>
+                            <li>✅ Pergunte sobre a VIDA delas</li>
+                            <li>🎯 Procure os earlyvangelists</li>
+                        </ul>
                     </div>
-                    <div class="bg-slate-50 rounded-2xl p-4">
-                        <p class="text-sm font-semibold text-slate-700">Participação PME em Patentes vs. Marcas (Brasil)</p>
-                        <canvas id="pmeChart" width="400" height="200" style="max-height: 200px; width:100%"></canvas>
+                    <div class="mt-3 bg-[#2563eb] p-3 rounded-xl text-center">
+                        <p class="text-xs text-[#bfdbfe]">“Get out of the building”</p>
+                        <p class="text-sm font-semibold">— Steve Blank</p>
                     </div>
                 </div>
+            </div>
+
+            <div class="activity-box mt-4 p-4">
+                <h3 class="section-sub text-base flex items-center gap-2">✍️ Atividade em Grupo</h3>
+                <p class="text-sm text-[#475569]"><span class="font-bold">Tarefa:</span></p>
+                <ul class="list-disc list-inside text-sm text-[#475569] space-y-1">
+                    <li>Listem 3 pessoas reais que seriam earlyvangelists</li>
+                    <li>Definam 1 pergunta extra que gostariam de fazer</li>
+                    <li>Criem um compromisso de entrevistar até amanhã</li>
+                </ul>
+                <div class="mt-3 bg-[#2563eb] text-white text-xs font-bold px-3 py-1.5 rounded-full inline-block">⏱️ 2 min</div>
+            </div>
+
+            <div class="rapid-fire rounded-2xl p-4 mt-4 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🎤</span>
+                    <span class="font-bold text-sm">Apresentação Rápida</span>
+                    <span class="bg-[#2563eb] text-white text-[0.6rem] font-bold px-2 py-0.5 rounded-full">1 min</span>
+                </div>
+                <p class="text-sm text-[#475569]">1 earlyvangelist + pergunta extra</p>
             </div>
         </section>
 
-        <!-- Slide 3: Ativos formais vs informais + estratégia híbrida -->
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white rounded-3xl shadow-xl p-6 border-l-8 border-blue-500">
-                <div class="text-4xl mb-3">📝</div>
-                <h4 class="font-bold text-xl">Proteção Formal</h4>
-                <p class="text-sm text-slate-500 mt-2">Marcas, patentes, desenhos industriais, softwares (Direitos Autorais) — exclusividade legal garantida pelo Estado.</p>
-            </div>
-            <div class="bg-white rounded-3xl shadow-xl p-6 border-l-8 border-amber-500">
-                <div class="text-4xl mb-3">🔒</div>
-                <h4 class="font-bold text-xl">Proteção Informal</h4>
-                <p class="text-sm text-slate-500 mt-2">Segredo comercial, lead-time, complexidade técnica — agilidade para startups.</p>
-            </div>
-            <div class="bg-white rounded-3xl shadow-xl p-6 border-l-8 border-emerald-500">
-                <div class="text-4xl mb-3">⚡</div>
-                <h4 class="font-bold text-xl">Estratégia Híbrida</h4>
-                <p class="text-sm text-slate-500 mt-2">Patentear hardware (formal) + algoritmos e códigos-fonte sob segredo comercial — sem divulgação pública.</p>
-            </div>
-        </div>
-
-        <!-- Slide 4: Framework dos Quatro Pilares (diagrama HTML / flex + setas unicode) -->
-        <section class="bg-gradient-to-r from-slate-800 to-slate-900 rounded-3xl shadow-2xl p-6 md:p-10 text-white">
-            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center">⚙️ Framework dos Quatro Pilares da PI</h3>
-            <div class="flex flex-wrap justify-center gap-4 md:gap-8">
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 w-48 text-center hover:scale-105 transition">
-                    <div class="text-3xl mb-2">🛡️</div>
-                    <div class="font-extrabold text-lg">Preventivo</div>
-                    <p class="text-xs text-gray-200 mt-1">Proteger inovação desde o nascituro</p>
+        <!-- ====== FECHAMENTO ====== -->
+        <section class="card p-8 text-center reveal" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+            <h2 class="text-2xl font-extrabold text-white">🎯 Você está pronto para sair do achismo!</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-left max-w-2xl mx-auto">
+                <div class="bg-[#1e293b] p-3 rounded-xl text-white text-sm">
+                    <span class="text-[#2563eb] font-bold">🔹</span> Dor NÃO é opinião - é um FATO
                 </div>
-                <div class="text-3xl self-center hidden md:block">→</div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 w-48 text-center">
-                    <div class="text-3xl mb-2">⚖️</div>
-                    <div class="font-extrabold">Coercitivo</div>
-                    <p class="text-xs text-gray-200">Barreiras + moeda de troca</p>
+                <div class="bg-[#1e293b] p-3 rounded-xl text-white text-sm">
+                    <span class="text-[#2563eb] font-bold">🔹</span> Se não descreve em CENA, é achismo
                 </div>
-                <div class="text-3xl self-center hidden md:block">→</div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 w-48 text-center">
-                    <div class="text-3xl mb-2">🎯</div>
-                    <div class="font-extrabold">Estratégico</div>
-                    <p class="text-xs text-gray-200">Monitoramento + Freedom to Operate</p>
+                <div class="bg-[#1e293b] p-3 rounded-xl text-white text-sm">
+                    <span class="text-[#2563eb] font-bold">🔹</span> JOB é o "o quê" - solução é o "como"
                 </div>
-                <div class="text-3xl self-center hidden md:block">→</div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 w-48 text-center">
-                    <div class="text-3xl mb-2">💰</div>
-                    <div class="font-extrabold">Econômico</div>
-                    <p class="text-xs text-gray-200">Licenciamento, royalties e colateral</p>
+                <div class="bg-[#1e293b] p-3 rounded-xl text-white text-sm">
+                    <span class="text-[#2563eb] font-bold">🔹</span> Pergunte sobre o PASSADO
                 </div>
             </div>
-            <div class="mt-8 text-center text-sm text-slate-300 max-w-2xl mx-auto">Os quatro pilares atuam integrados ao ciclo OODA Loop: Observar → Orientar → Decidir → Agir.</div>
+            <p class="text-[#94a3b8] text-sm mt-4">Boas validações! 🚀</p>
         </section>
 
-        <!-- Slide 5: PI em finanças alternativas + IP Finance -->
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 shadow-md">
-                <span class="text-3xl">💼</span>
-                <h4 class="font-bold text-lg mt-2">Sinalização para VC</h4>
-                <p class="text-sm text-slate-700">Portfólio de PI protegido = selo de exclusividade e potencial de scale-up.</p>
-            </div>
-            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 shadow-md">
-                <span class="text-3xl">🏦</span>
-                <h4 class="font-bold text-lg mt-2">IP Finance & P2P Lending</h4>
-                <p class="text-sm text-slate-700">PI usada como garantia para empréstimos, sem necessidade de ativos físicos.</p>
-            </div>
-            <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl p-6 shadow-md">
-                <span class="text-3xl">📉</span>
-                <h4 class="font-bold text-lg mt-2">Redução de Risco</h4>
-                <p class="text-sm text-slate-700">Mitigação de imitação atrai investidores e viabiliza funding mais cedo.</p>
-            </div>
-        </div>
-
-        <!-- Slide 6: SBM-IP CANVAS - seção central expandida (Storytelling) -->
-        <section id="canvas" class="scroll-mt-24 bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
-            <div class="bg-blue-600 px-6 py-4">
-                <h3 class="text-2xl font-bold text-white">📐 SBM-IP Canvas – Integrando PI ao Modelo de Negócio</h3>
-                <p class="text-blue-100 text-sm">Framework visual que incorpora a Propriedade Intelectual em todos os 9 blocos do Business Model Canvas</p>
-            </div>
-            <div class="p-6">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="space-y-4">
-                        <div class="flex gap-3"><span class="font-bold text-blue-600 w-24 shrink-0">Proposta Valor</span><span>Ativos (patentes/marcas/segredos) que sustentam o diferencial do produto</span></div>
-                        <div class="flex gap-3"><span class="font-bold text-blue-600 w-24 shrink-0">Recursos Chave</span><span>Capital intelectual e propriedade industrial necessários à operação</span></div>
-                        <div class="flex gap-3"><span class="font-bold text-emerald-600 w-24 shrink-0">Fluxos de Receita</span><span>Licenciamento não-dilutivo, royalties, venda de tecnologia</span></div>
-                        <div class="flex gap-3"><span class="font-bold text-amber-600 w-24 shrink-0">Parcerias Chave</span><span>Regras de titularidade em open innovation para evitar perda de ativos</span></div>
-                    </div>
-                    <div class="bg-slate-50 rounded-xl p-5 border border-dashed border-blue-300">
-                        <div class="font-bold text-slate-800 mb-2">🧩 Benefício central</div>
-                        <p class="text-slate-600 text-sm">Ajuda o CEO a visualizar o ROI da PI por meio de linguagem executiva, transformando ativos intangíveis em vetores de crescimento e valuation.</p>
-                        <div class="mt-4 p-2 bg-white rounded-lg text-xs font-mono">“PI não é jurídico anexo, é DNA do negócio”</div>
-                    </div>
-                </div>
-                <!-- Exemplo visual da pivotagem com HTML/CSS (fluxo OODA) -->
-                <div class="mt-8 pt-6 border-t border-gray-200">
-                    <h4 class="font-semibold text-slate-700 mb-3">🔄 OODA Loop + SBM-IP Canvas (integração ágil)</h4>
-                    <div class="flex flex-wrap items-center justify-center gap-2 text-sm">
-                        <div class="bg-slate-800 text-white px-5 py-2 rounded-full shadow">👁️ OBSERVAR</div>
-                        <span class="text-xl font-bold text-gray-400">→</span>
-                        <div class="bg-slate-700 text-white px-5 py-2 rounded-full shadow">🧭 ORIENTAR</div>
-                        <span class="text-xl font-bold text-gray-400">→</span>
-                        <div class="bg-blue-600 text-white px-5 py-2 rounded-full shadow">⚡ DECIDIR (proteção)</div>
-                        <span class="text-xl font-bold text-gray-400">→</span>
-                        <div class="bg-emerald-600 text-white px-5 py-2 rounded-full shadow">🏃 AGIR (liderança temporal)</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Casos práticos + quick stats -->
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="bg-white shadow-lg rounded-2xl p-6">
-                <div class="flex items-center gap-3"><span class="text-3xl">🤖</span><span class="font-bold text-xl">Kunumi AI</span></div>
-                <p class="mt-3 text-slate-600">Startup de Inteligência Artificial que utilizou estratégia de segredos comerciais + softwares para consolidar valor, resultando na aquisição pelo <span class="font-semibold">Bradesco</span> — case real de ativos intangíveis como ponte para liquidez.</p>
-                <div class="mt-4 text-xs text-slate-400">Fonte: ecossistema de inovação</div>
-            </div>
-            <div class="bg-white shadow-lg rounded-2xl p-6">
-                <div class="flex items-center gap-3"><span class="text-3xl">📈</span><span class="font-bold text-xl">PI como colateral</span></div>
-                <p class="mt-3 text-slate-600">Startups que usam modelo SBM-IP reportam maior facilidade em rodadas seed, pois estruturam ownership intelectual desde o início — mitigando disputas futuras e atraindo smart money.</p>
-                <div class="mt-4 bg-gray-50 p-2 rounded-xl">✅ <span class="font-medium">Vantagem competitiva sustentável</span> através de patentes defensivas e ofensivas.</div>
-            </div>
-        </div>
-
-        <!-- Sessão de conclusão + gráfico adicional de monetização (Chart.js) -->
-        <section class="bg-slate-900 rounded-3xl text-white p-8 shadow-2xl">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">⚡ O caminho para prosperidade</h3>
-                    <p class="text-slate-200">A PI não deve ser o fim, mas o meio para elevar padrões competitivos e garantir sustentabilidade. Ao utilizar o <strong class="text-blue-300">SBM-IP Canvas</strong>, cada esforço criativo se torna um ativo financeiro dinâmico, acelerando crescimento no ecossistema global.</p>
-                    <div class="mt-6 flex flex-wrap gap-3">
-                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">🔷 Monetização não-dilutiva</span>
-                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">📊 Barreiras de entrada</span>
-                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">🌐 Liberdade de operação</span>
-                    </div>
-                </div>
-                <div class="bg-white/5 rounded-2xl p-5 backdrop-blur-sm">
-                    <p class="font-semibold text-center mb-2">Potencial de licenciamento vs setor tech</p>
-                    <canvas id="royaltiesChart" width="400" height="220" style="max-height: 200px"></canvas>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer com crédito minimalista -->
-        <footer class="border-t border-gray-200 pt-8 text-center text-sm text-slate-500">
-            <p>© PI Equity Framework — Estratégia SBM-IP Canvas | Dados baseados em INPI 2023, relatórios de mercado e cases de inovação aberta.</p>
+        <!-- ====== FOOTER ====== -->
+        <footer class="text-center text-[0.65rem] text-[#94a3b8] border-t border-[#e2e8f0] pt-6 reveal">
+            <p>Frameworks: Problem/Solution Fit · Jobs to Be Done · The Mom Test</p>
+            <p class="mt-0.5">Fontes: CB Insights (2023) · Startup Genome · Steve Blank · Rob Fitzpatrick · Ash Maurya · Geoffrey Moore · Clayton Christensen</p>
         </footer>
+
     </main>
 
     <script>
-        (function() {
-            // Helper para labels multi-linha (max 16 chars -> quebra automática)
-            function wrapLabel(label, maxLen = 16) {
-                if (!label) return [''];
-                if (label.length <= maxLen) return [label];
-                let words = label.split(' ');
-                let lines = [];
-                let current = '';
-                for (let w of words) {
-                    if ((current + ' ' + w).length <= maxLen) {
-                        current = current ? current + ' ' + w : w;
-                    } else {
-                        if (current) lines.push(current);
-                        current = w;
-                    }
+        // ========== REVELAÇÃO DE ELEMENTOS ==========
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
                 }
-                if (current) lines.push(current);
-                return lines;
-            }
-
-            // gráfico 1: valuation 90% intangível vs 10% tangível
-            const ctxVal = document.getElementById('valuationChart')?.getContext('2d');
-            if (ctxVal) {
-                new Chart(ctxVal, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Ativos Intangíveis (PI, marca, know-how)', 'Ativos Tangíveis'],
-                        datasets: [{ data: [90, 10], backgroundColor: ['#2563eb', '#cbd5e1'], borderWidth: 0, borderRadius: 8 }]
-                    },
-                    options: {
-                        responsive: true, maintainAspectRatio: true,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    title: (tooltipItems) => {
-                                        let label = tooltipItems[0].label;
-                                        let wrapped = wrapLabel(label, 20);
-                                        return wrapped;
-                                    }
-                                }
-                            },
-                            legend: { position: 'bottom', labels: { font: { size: 11 } } }
-                        }
-                    }
-                });
-            }
-
-            // gráfico patentes: 80.4% estrangeiros, 19.6% residentes
-            const ctxPat = document.getElementById('patentsChart')?.getContext('2d');
-            if (ctxPat) {
-                new Chart(ctxPat, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Depósitos de Patentes (2023)'],
-                        datasets: [
-                            { label: 'Residentes (%)', data: [19.6], backgroundColor: '#10b981', borderRadius: 8 },
-                            { label: 'Estrangeiros (%)', data: [80.4], backgroundColor: '#ef4444', borderRadius: 8 }
-                        ]
-                    },
-                    options: {
-                        responsive: true, maintainAspectRatio: true,
-                        scales: { y: { max: 100, title: { display: true, text: 'Percentual (%)' } } },
-                        plugins: {
-                            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}%` } }
-                        }
-                    }
-                });
-            }
-
-            // PME: patentes residentes 12.1% , marcas 51.2%
-            const ctxPme = document.getElementById('pmeChart')?.getContext('2d');
-            if (ctxPme) {
-                new Chart(ctxPme, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Micro e Pequenas Empresas'],
-                        datasets: [
-                            { label: 'Depósitos de Patentes (residentes)', data: [12.1], backgroundColor: '#f59e0b', borderRadius: 8 },
-                            { label: 'Pedidos de Marcas', data: [51.2], backgroundColor: '#3b82f6', borderRadius: 8 }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        scales: { y: { max: 60, title: { display: true, text: 'Participação (%)' } } },
-                        plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}%` } } }
-                    }
-                });
-            }
-
-            // Royalties / potencial monetização - gráfico de barras horizontais estilo estimativa
-            const ctxRoyal = document.getElementById('royaltiesChart')?.getContext('2d');
-            if (ctxRoyal) {
-                new Chart(ctxRoyal, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Licenciamento Tradicional', 'Royalties Tech', 'IP como garantia (collateral)'],
-                        datasets: [{ 
-                            label: 'Retorno estimado / Atratividade', 
-                            data: [68, 89, 74], 
-                            backgroundColor: ['#10b981', '#2563eb', '#8b5cf6'],
-                            borderRadius: 12
-                        }]
-                    },
-                    options: {
-                        indexAxis: 'y',  // horizontal para melhor leitura
-                        responsive: true, maintainAspectRatio: true,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    title: (tooltipItems) => {
-                                        let rawLabel = tooltipItems[0].label;
-                                        let wrapped = wrapLabel(rawLabel, 16);
-                                        return wrapped;
-                                    }
-                                }
-                            }
-                        },
-                        scales: {
-                            x: { title: { display: true, text: 'Índice de Potencial (0-100)' }, max: 100 }
-                        }
-                    }
-                });
-            }
-        })();
+            });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => observer.observe(el));
     </script>
-    <!-- pequena correção para tooltips multi-linha, todos os gráficos já aplicam fallback -->
+
 </body>
 </html>
-```
